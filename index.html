@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love</title>
+</head>
+<style>
+    body{
+        font-family: "Times New Roman", serif;
+        text-align: center;
+        padding-top: 100px;
+        margin: 0px;
+    }
+    h1{
+        font-size: 50px;
+        margin-bottom: 50px;
+    }
+    button{
+        padding: 10px 25px;
+        cursor: pointer;
+        border: 2px solid black;
+        font-size: 20px;
+        transition: 0.1s;
+        border-radius: 5px;
+        width: 120px;
+        height: 50px;
+        box-sizing: border-box;
+    }
+    .a{
+        position: relative;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+    #sayYes{
+        color: black;
+        background-color: white;
+    }
+    #sayNo{
+        background-color: white;
+        position: relative;
+    }
+</style>
+<body>
+    <h1>Do you love me?</h1>
+    <div class = "a">
+        <button id = "sayYes" onclick = "sayLove()">Yes</button>
+        <button id = "sayNo" onmouseover = "moveButton()">No</button>
+    </div>
+    <script>
+        function sayLove(){
+            alert("<3");
+        }
+        function moveButton(){
+            const no = document.getElementById("sayNo");
+            no.style.position = "fixed";
+            const w_height = window.innerHeight;
+            const w_width = window.innerWidth;
+            const maxHeight = w_height - no.offsetHeight;
+            const maxWidth = w_width - no.offsetWidth;
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+            no.style.top = randomY + "px";
+            no.style.left = randomX + "px";
+        }
+    </script>
+</body>
+</html>
